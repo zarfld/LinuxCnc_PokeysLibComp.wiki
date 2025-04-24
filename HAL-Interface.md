@@ -143,6 +143,56 @@ Count: 29
 #### Aux. outputs
 ![image](https://github.com/user-attachments/assets/3d8df6b2-d5df-4afc-9c14-a8d45ca47309)
 
+This section provides access to external **Relay** and **Open-Collector (OC)** outputs available on PoKeys devices that support Pulse Engine v2 (PEv2).
+
+##### HAL Pins
+
+The following HAL output pins are exposed by the component:
+
+###### Relay Outputs
+PEv2_digout_ExternalRelay_out[0] 
+PEv2_digout_ExternalRelay_out[1] 
+PEv2_digout_ExternalRelay_out[2] 
+PEv2_digout_ExternalRelay_out[3]
+
+###### OC Outputs
+PEv2_digout_ExternalOC_out[0] 
+PEv2_digout_ExternalOC_out[1] 
+PEv2_digout_ExternalOC_out[2] 
+PEv2_digout_ExternalOC_out[3]
+
+These pins correspond to the checkboxes shown in the *Aux. outputs* section of the PoKeys configuration utility:
+
+### Relay Outputs
+
+| UI Label | HAL Pin                          | PoKeys57CNC       | PoKeys57CNCpro4x25 | PoKeysCNCaddon |
+|----------|----------------------------------|-------------------|--------------------|----------------|
+| 0        | `PEv2_digout_ExternalRelay_out[0]` | SSR1               | FAN Control        | Relay1         |
+| 1        | `PEv2_digout_ExternalRelay_out[1]` | SSR2               | Plasma Relay       | Relay2         |
+| 2        | `PEv2_digout_ExternalRelay_out[2]` | Relay1             | Relay1             | Relay3         |
+| 3        | `PEv2_digout_ExternalRelay_out[3]` | Relay2             | Relay2             | Relay4         |
+
+### Open-Collector (OC) Outputs
+
+| UI Label | HAL Pin                          | PoKeys57CNC       | PoKeys57CNCpro4x25 | PoKeysCNCaddon |
+|----------|----------------------------------|-------------------|--------------------|----------------|
+| 0        | `PEv2_digout_ExternalOC_out[0]`    | OC1                | OC1                | OC1            |
+| 1        | `PEv2_digout_ExternalOC_out[1]`    | OC2                | OC2                | OC2            |
+| 2        | `PEv2_digout_ExternalOC_out[2]`    | OC3                | OC3                | OC3            |
+| 3        | `PEv2_digout_ExternalOC_out[3]`    | OC4                | OC4                | OC4            |
+
+> ℹ️ **Note:** These mappings are automatically applied at runtime based on the detected device type.
+> You don't need to change your HAL file — the component ensures correct hardware control behind the scenes.
+
+---
+
+##### Example Usage
+
+You can assign a logical signal to control a relay like this:
+
+```hal
+net floodlight-control => pokeys.0.PEv2_digout_ExternalRelay_out[2]
+
 #### MPG jog setup
 ![image](https://github.com/user-attachments/assets/860896a5-b3c9-4c95-8bd4-eb01fc9b2f43)
 
@@ -151,3 +201,59 @@ Count: 29
 
 
 #### Parameters
+Absolutely! Here’s a description tailored for the **"Aux Outputs"** section of your [[HAL Interface Wiki](https://github.com/zarfld/LinuxCnc_PokeysLibComp/wiki/HAL-Interface)](https://github.com/zarfld/LinuxCnc_PokeysLibComp/wiki/HAL-Interface), matching the style of the UI element you posted and the internal pin mapping structure you've implemented:
+
+---
+
+### 🔌 Aux Outputs
+
+This section provides access to external **Relay** and **Open-Collector (OC)** outputs available on PoKeys devices with Pulse Engine v2 (PEv2) support.
+
+#### 🧩 HAL Pins
+
+The following HAL output pins are created by the component (depending on your hardware type):
+
+##### **Relay Outputs**
+```
+PEv2_digout_ExternalRelay_out[0]
+PEv2_digout_ExternalRelay_out[1]
+PEv2_digout_ExternalRelay_out[2]
+PEv2_digout_ExternalRelay_out[3]
+```
+
+##### **OC Outputs**
+```
+PEv2_digout_ExternalOC_out[0]
+PEv2_digout_ExternalOC_out[1]
+PEv2_digout_ExternalOC_out[2]
+PEv2_digout_ExternalOC_out[3]
+```
+
+These pins correspond to the checkboxes shown in the *Aux. outputs* section of the PoKeys device web interface or configuration utility:
+
+| UI Label (Relays) | HAL Pin                          |
+|-------------------|----------------------------------|
+| Relay 0           | `PEv2_digout_ExternalRelay_out[0]` |
+| Relay 1           | `PEv2_digout_ExternalRelay_out[1]` |
+| Relay 2           | `PEv2_digout_ExternalRelay_out[2]` |
+| Relay 3           | `PEv2_digout_ExternalRelay_out[3]` |
+
+| UI Label (OC)     | HAL Pin                          |
+|-------------------|----------------------------------|
+| OC 0              | `PEv2_digout_ExternalOC_out[0]`    |
+| OC 1              | `PEv2_digout_ExternalOC_out[1]`    |
+| OC 2              | `PEv2_digout_ExternalOC_out[2]`    |
+| OC 3              | `PEv2_digout_ExternalOC_out[3]`    |
+
+> ⚠️ **Note:** Depending on the device type, the mapping of these outputs to actual physical pins may differ. See [[Relay & OC Output Handling](https://github.com/zarfld/LinuxCnc_PokeysLibComp/wiki/Relay-&-OC-Output-Handling)](https://github.com/zarfld/LinuxCnc_PokeysLibComp/wiki/Relay-&-OC-Output-Handling) for full bit-to-pin mappings.
+
+#### ✅ Usage
+
+Set these HAL pins to `true` (1) or `false` (0) to control external devices connected to the PoKeys module (e.g., relays, fans, lights, plasma triggers).
+
+Example (in your HAL config):
+```hal
+net floodlight-control => pokeys.0.PEv2_digout_ExternalRelay_out[2]
+```
+
+This connects your signal floodlight-control to Relay 2 (index [2]) on the device.
