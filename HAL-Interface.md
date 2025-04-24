@@ -150,16 +150,16 @@ This section provides access to external **Relay** and **Open-Collector (OC)** o
 The following HAL output pins are exposed by the component:
 
 ###### Relay Outputs
-PEv2_digout_ExternalRelay_out[0] 
-PEv2_digout_ExternalRelay_out[1] 
-PEv2_digout_ExternalRelay_out[2] 
-PEv2_digout_ExternalRelay_out[3]
+pokeys.[DevID].PEv2.digout.ExternalRelay-0.out 
+pokeys.[DevID].PEv2.digout.ExternalRelay-1.out 
+pokeys.[DevID].PEv2.digout.ExternalRelay-2.out 
+pokeys.[DevID].PEv2.digout.ExternalRelay-3.out
 
 ###### OC Outputs
-PEv2_digout_ExternalOC_out[0] 
-PEv2_digout_ExternalOC_out[1] 
-PEv2_digout_ExternalOC_out[2] 
-PEv2_digout_ExternalOC_out[3]
+pokeys.[DevID].PEv2.digout.ExternalOC-0.out
+pokeys.[DevID].PEv2.digout.ExternalOC-1.out 
+pokeys.[DevID].PEv2.digout.ExternalOC-2.out 
+pokeys.[DevID].PEv2.digout.ExternalOC-3.out
 
 These pins correspond to the checkboxes shown in the *Aux. outputs* section of the PoKeys configuration utility:
 
@@ -167,19 +167,19 @@ These pins correspond to the checkboxes shown in the *Aux. outputs* section of t
 
 | UI Label | HAL Pin                          | PoKeys57CNC       | PoKeys57CNCpro4x25 | PoKeysCNCaddon |
 |----------|----------------------------------|-------------------|--------------------|----------------|
-| 0        | `PEv2_digout_ExternalRelay_out[0]` | SSR1               | FAN Control        | Relay1         |
-| 1        | `PEv2_digout_ExternalRelay_out[1]` | SSR2               | Plasma Relay       | Relay2         |
-| 2        | `PEv2_digout_ExternalRelay_out[2]` | Relay1             | Relay1             | Relay3         |
-| 3        | `PEv2_digout_ExternalRelay_out[3]` | Relay2             | Relay2             | Relay4         |
+| 0        | `pokeys.[DevID].PEv2.digout.ExternalRelay-0.out` | SSR1               | FAN Control        | Relay1         |
+| 1        | `pokeys.[DevID].PEv2.digout.ExternalRelay-1.out` | SSR2               | Plasma Relay       | Relay2         |
+| 2        | `pokeys.[DevID].PEv2.digout.ExternalRelay-2.out` | Relay1             | Relay1             | Relay3         |
+| 3        | `pokeys.[DevID].PEv2.digout.ExternalRelay-3.out` | Relay2             | Relay2             | Relay4         |
 
 ### Open-Collector (OC) Outputs
 
 | UI Label | HAL Pin                          | PoKeys57CNC       | PoKeys57CNCpro4x25 | PoKeysCNCaddon |
 |----------|----------------------------------|-------------------|--------------------|----------------|
-| 0        | `PEv2_digout_ExternalOC_out[0]`    | OC1                | OC1                | OC1            |
-| 1        | `PEv2_digout_ExternalOC_out[1]`    | OC2                | OC2                | OC2            |
-| 2        | `PEv2_digout_ExternalOC_out[2]`    | OC3                | OC3                | OC3            |
-| 3        | `PEv2_digout_ExternalOC_out[3]`    | OC4                | OC4                | OC4            |
+| 0        | `pokeys.[DevID].PEv2.digout.ExternalOC-0.out`    | OC1                | OC1                | OC1            |
+| 1        | `pokeys.[DevID].PEv2.digout.ExternalOC-1.out`    | OC2                | OC2                | OC2            |
+| 2        | `pokeys.[DevID].PEv2.digout.ExternalOC-2.out`    | OC3                | OC3                | OC3            |
+| 3        | `pokeys.[DevID].PEv2.digout.ExternalOC-3.out`    | OC4                | OC4                | OC4            |
 
 > ℹ️ **Note:** These mappings are automatically applied at runtime based on the detected device type.
 > You don't need to change your HAL file — the component ensures correct hardware control behind the scenes.
