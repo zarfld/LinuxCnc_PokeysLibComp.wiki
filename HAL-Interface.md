@@ -104,6 +104,70 @@ Count: 29
 
 - pokeys.[DevID]. encoder.[EncId].scale	FLOAT	"The scale factor used to convert counts to position units. It is in “counts per position unit”";
 
+## ⚙️ HAL Interface — Encoders
+
+### HAL Pins (per `encoder.N`)
+
+| HAL Pin | Type | Direction | Description |
+|:---|:---|:---|:---|
+| `encoder.N.count` | `s32` | OUT | Raw encoder count |
+| `encoder.N.position` | `float` | OUT | Scaled encoder position |
+| `encoder.N.velocity` | `float` | OUT | Calculated velocity |
+| `encoder.N.reset` | `bit` | IN | Reset encoder count |
+| `encoder.N.index-enable` | `bit` | IO | Index pulse based reset synchronization |
+
+### HAL Parameters (per `encoder.N`)
+
+| HAL Parameter | Type | Description |
+|:---|:---|:---|
+| `encoder.N.enable` | `bit` | Enable encoder input |
+| `encoder.N.scale` | `float` | Position scaling (units/count) |
+| `encoder.N.channelApin` | `u32` | Channel A physical pin assignment |
+| `encoder.N.channelBpin` | `u32` | Channel B physical pin assignment |
+| `encoder.N.x2_sampling` | `bit` | Enable x2 sampling mode |
+| `encoder.N.x4_sampling` | `bit` | Enable x4 sampling mode |
+| `encoder.N.keymap_dirA` | `bit` | Direct key mapping for direction A |
+| `encoder.N.macro_dirA` | `bit` | Map direction A to macro |
+| `encoder.N.keymap_dirB` | `bit` | Direct key mapping for direction B |
+| `encoder.N.macro_dirB` | `bit` | Map direction B to macro |
+
+---
+
+## 📄 INI Configuration
+
+You can configure encoder parameters in your LinuxCNC INI file under the `[POKEYS]` section.
+
+Example for `encoder.0` (typical MPG jog wheel at 100 PPR):
+
+```ini
+[POKEYS]
+encoder.0.enable = 1
+encoder.0.scale = 0.01
+encoder.0.channelApin = 8
+encoder.0.channelBpin = 12
+encoder.0.x4_sampling = 1
+encoder.0.x2_sampling = 0
+encoder.0.keymap_dirA = 0
+encoder.0.macro_dirA = 0
+encoder.0.keymap_dirB = 0
+encoder.0.macro_dirB = 0
+```
+
+**Notes:**
+- `channelApin` is the PoKeys pin number for Channel A input.
+- `channelBpin` is the PoKeys pin number for Channel B input.
+- For most encoders, enable **x4 sampling** for full quadrature resolution.
+- `keymap_dirA`, `macro_dirA`, `keymap_dirB`, and `macro_dirB` are normally disabled unless using special PoKeys keyboard/macro features.
+
+---
+
+## ⚠️ Known Limitations
+
+- **Index pulse reset**: While an `index-enable` pin exists for each encoder in HAL, the PoKeys hardware/firmware does not automatically reset the encoder count on index pulse.  
+  Manual reset must be handled via LinuxCNC HAL logic if needed.
+- **Fast/UltraFast Encoders**: Special configuration options are available separately (see [Fast and UltraFast Encoders](#)).
+
+
 ### Real-Time Clock
 
 #### Pins
